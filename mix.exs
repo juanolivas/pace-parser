@@ -1,0 +1,35 @@
+defmodule RaceParser.MixProject do
+  use Mix.Project
+
+  def project do
+    [
+      app: :race_parser,
+      version: "0.1.0",
+      elixir: "~> 1.19",
+      start_permanent: Mix.env() == :prod,
+      escript: [main_module: RaceParser.CLI],
+      deps: deps()
+    ]
+  end
+
+  # Run "mix help compile.app" to learn about applications.
+  def application do
+    [
+      extra_applications: [:logger]
+    ]
+  end
+
+  # Run "mix help deps" to learn about dependencies.
+  defp deps do
+    [
+      # FIT parser
+      {:ext_fit, "~> 0.1.0"},
+
+      # GPX parser
+      {:sweet_xml, "~> 0.7"},
+
+      {:ex_doc, "~> 0.34", only: :dev, runtime: false},
+      {:credo, "~> 1.7", only: [:dev, :test], runtime: false}
+    ]
+  end
+end
